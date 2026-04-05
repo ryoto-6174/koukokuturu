@@ -1,0 +1,261 @@
+/* ===== 全体 ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background: #0f172a; /* ダークネイビー */
+    color: #e5e7eb;
+}
+
+/* ===== レイアウト ===== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+/* ===== ヘッダー ===== */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.target-box {
+    background: #1e293b;
+    padding: 10px 14px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.target-box input {
+    width: 70px;
+    padding: 5px;
+    border-radius: 6px;
+    border: none;
+    text-align: center;
+}
+
+/* ===== グリッド ===== */
+.grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+/* ===== カード ===== */
+.card {
+    background: #1e293b;
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.card h2 {
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+
+/* ===== テーブル ===== */
+.table-wrap {
+    overflow-x: auto;
+    margin-top: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th {
+    text-align: left;
+    padding: 10px;
+    background: #334155;
+}
+
+td {
+    padding: 8px;
+    border-bottom: 1px solid #334155;
+}
+
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    padding: 6px;
+    border-radius: 6px;
+    border: none;
+    background: #0f172a;
+    color: #fff;
+}
+
+/* ===== ボタン ===== */
+.btn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    background: #334155;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    background: #475569;
+}
+
+.btn.primary {
+    background: #3b82f6;
+}
+
+.btn.primary:hover {
+    background: #2563eb;
+}
+
+.btn.danger {
+    background: #ef4444;
+}
+
+.btn.danger:hover {
+    background: #dc2626;
+}
+
+/* 上部ボタン */
+.actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* 下部ボタン */
+.bottom-actions {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+/* ===== 判定カラー ===== */
+.ctrStatus {
+    font-weight: bold;
+}
+
+.ctrStatus.good {
+    color: #22c55e; /* 緑 */
+}
+
+.ctrStatus.bad {
+    color: #ef4444; /* 赤 */
+}
+
+/* ===== グラフ ===== */
+canvas {
+    margin-top: 10px;
+}
+
+/* ===== ファイル入力 ===== */
+input[type="file"] {
+    margin-top: 10px;
+}
+
+/* ===== レスポンシブ ===== */
+@media (max-width: 900px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== ランキング ===== */
+.ranking {
+    margin-top: 15px;
+}
+
+.ranking h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.ranking ul {
+    list-style: none;
+}
+
+.ranking li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    transition: 0.2s;
+}
+
+.ranking li:hover {
+    background: #1e293b;
+}
+
+/* 順位 */
+.rank {
+    font-weight: bold;
+    color: #3b82f6;
+}
+
+/* 1位だけ特別 */
+.ranking li:first-child {
+    border: 1px solid #facc15;
+    background: rgba(250,204,21,0.1);
+}
+
+.ranking li:first-child .rank::before {
+    content: "👑 ";
+}
+.ranking li:first-child .rank::before {
+    content: "👑 ";
+}
+
+
+/* ① カードホバー */
+.card {
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+/* ② ボタン押下 */
+.btn:active {
+    transform: scale(0.96);
+}
+
+/* ③ テーブル固定ヘッダー */
+th {
+    position: sticky;
+    top: 0;
+}
+
+/* ④ 入力フォーカス */
+input:focus {
+    outline: 2px solid #3b82f6;
+}
+
+/* ⑤ ランク整列 */
+.rank {
+    width: 24px;
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>広告分析ダッシュボード</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ヘッダー -->
+    <header class="header">
+        <h1>広告分析ダッシュボード</h1>
+        <div class="target-box">
+            <label>目標CTR</label>
+            <input type="number" id="targetCTR" value="5"> %
+        </div>
+    </header>
+
+    <!-- メイン -->
+    <main class="grid">
+
+        <!-- 左：入力 -->
+        <section class="card large">
+            <div class="card-header">
+                <h2>広告データ</h2>
+                <div class="actions">
+                    <button id="addRowBtn" class="btn">＋追加</button>
+                    <button id="removeRowBtn" class="btn danger">削除</button>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table id="adsTable">
+                    <thead>
+                        <tr>
+                            <th>広告名</th>
+                            <th>表示回数</th>
+                            <th>クリック数</th>
+                            <th>判定</th>
+                            <th>改善案</th>
+                            <th>目標差分</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="text" placeholder="広告A"></td>
+                            <td><input type="number" placeholder="1000"></td>
+                            <td><input type="number" placeholder="50"></td>
+                            <td class="ctrStatus"></td>
+                            <td class="suggestion"></td>
+                            <td class="gap"></td>
+                        </tr>
+                        <tr>
+                            <td><input type="text" placeholder="広告B"></td>
+                            <td><input type="number" placeholder="800"></td>
+                            <td><input type="number" placeholder="40"></td>
+                            <td class="ctrStatus"></td>
+                            <td class="suggestion"></td>
+                            <td class="gap"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="bottom-actions">
+                <button id="calculateBtn" class="btn primary">分析する</button>
+                <button id="sortBtn" class="btn">CTR順</button>
+                <button id="exportBtn" class="btn">CSV出力</button>
+            </div>
+        </section>
+
+        <!-- 右：グラフ -->
+        <section class="card">
+            <h2>CTR分析</h2>
+            <canvas id="ctrChart"></canvas>
+            <div class="ranking">
+                <h3>CTRランキング</h3>
+                <ul id="rankingList"></ul>
+            </div>
+
+        </section>
+
+        <!-- 下：読み込み -->
+        <section class="card full">
+            <h2>データ読み込み</h2>
+            <input type="file" id="fileInput" accept=".csv,.json">
+        </section>
+
+    </main>
+</div>
+
+<!-- ライブラリ -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="dashboard.js"></script>
+
+</body>
+</html>
